@@ -1,0 +1,4 @@
+<h1>Bem-vindo ao sistema da biblioteca</h1>
+<p>Você está logado como <%= current_user.email %></p>
+
+<%= button_to "Sair", destroy_user_session_path, method: :delete %>

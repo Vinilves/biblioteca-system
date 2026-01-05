@@ -4,7 +4,7 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
   
-  enum role: { admin: 0, bibliotecario: 1, leitor: 2 }
+  enum :role, { admin: 0, bibliotecario: 1, leitor: 2 }
 
   has_many :loans
 end
