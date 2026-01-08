@@ -1,10 +1,120 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+:root {
+  --background-color: #01184e;
+  --color: #e5e7eb;
+
+  --primary: #ffffff;
+  --primary-hover: #646464;
+
+  --muted-border-color: #1e293b;
+  --muted-color: #94a3b8;
+
+  --navbar-background: #020617;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--color);
+}
+
+.navbar {
+  width: 100%;
+  background-color: var(--navbar-background);
+  border-bottom: 1px solid var(--muted-border-color);
+}
+
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar .brand {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--color);
+}
+
+.navbar nav ul {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar nav ul li {
+  list-style: none;
+}
+
+.navbar nav ul li a {
+  color: #cbd5f5;
+  text-decoration: none;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.navbar nav ul li a:hover {
+  background-color: #1e293b;
+}
+
+.navbar .actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navbar .actions span {
+  color: var(--muted-color);
+  font-size: 0.9rem;
+}
+
+.main-content {
+  padding: 2rem;
+}
+
+.logout-form {
+  margin: 0;
+}
+
+.logout-link {
+  background: none;
+  border: none;
+  color: #cbd5f5;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.logout-link:hover {
+  background-color: #1e293b;
+  color: #ffffff;
+}
+
+.alert-success {
+  background-color: var(--primary);
+  color: var(--primary-inverse);
+  padding: 1rem;
+  border-radius: var(--border-radius);
+  margin-bottom: 1rem;
+}
+
+.alert-danger {
+  background-color: var(--del-color);
+  color: var(--del-color-inverse);
+  padding: 1rem;
+  border-radius: var(--border-radius);
+  margin-bottom: 1rem;
+}
+
+
+@media (max-width: 768px) {
+  .navbar nav ul {
+    display: none;
+  }
+
+  .main-content {
+    padding: 1rem;
+  }
+}

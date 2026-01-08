@@ -1,4 +1,67 @@
-<div>
-  <h1 class="font-bold text-4xl">Books#index</h1>
-  <p>Find me in app/views/books/index.html.erb</p>
-</div>
+<h1>Livros</h1>
+
+<article>
+  <header class="grid">
+    <div>
+      <strong>Total:</strong> <%= @books.count %>
+    </div>
+
+    <% if policy(Book).create? %>
+      <div class="actions-right">
+        <%= link_to "Novo Livro",
+          new_book_path,
+          class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </header>
+
+  <% if @books.any? %>
+    <figure class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Categoria</th>
+            <th>Ano</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @books.each do |book| %>
+            <tr>
+              <td><%= book.title %></td>
+              <td><%= book.author %></td>
+              <td><%= book.category.presence || "-" %></td>
+              <td><%= book.year.presence || "-" %></td>
+
+              <td class="actions-column">
+                <%= link_to "Ver",
+                  book_path(book),
+                  class: "action-link" %>
+
+                <% if policy(book).edit? %>
+                  <%= link_to "Editar",
+                    edit_book_path(book),
+                    class: "action-link" %>
+                <% end %>
+
+                <% if policy(book).destroy? %>
+                  <%= button_to "Excluir",
+                    book_path(book),
+                    method: :delete,
+                    form_class: "inline-form",
+                    form: { data: { turbo_confirm: "Tem certeza?" } },
+                    class: "action-button" %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </figure>
+  <% else %>
+    <p>Nenhum livro cadastrado.</p>
+  <% end %>
+</article>

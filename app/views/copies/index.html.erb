@@ -1,4 +1,77 @@
-<div>
-  <h1 class="font-bold text-4xl">Copies#index</h1>
-  <p>Find me in app/views/copies/index.html.erb</p>
-</div>
+<h1>Exemplares — <%= @book.title %></h1>
+
+<article>
+  <header class="grid">
+  <div>
+    <strong>Total:</strong> <%= @copies.count %>
+  </div>
+
+  <% if policy(Copy).create? %>
+    <div class="actions-right">
+      <%= link_to "Novo Exemplar",
+        new_book_copy_path(@book),
+        role: "button",
+        class: "btn btn-primary" %>
+    </div>
+  <% end %>
+</header>
+
+  <% if @copies.any? %>
+    <figure>
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @copies.each do |copy| %>
+            <tr>
+              <td>#<%= copy.id %></td>
+
+              <td>
+                <% if copy.disponivel? %>
+                  <mark>Disponível</mark>
+                <% else %>
+                  <mark class="secondary">Emprestado</mark>
+                <% end %>
+              </td>
+
+              <td class="actions-column">
+                <%= link_to "Ver",
+                  book_copy_path(@book, copy),
+                  class: "action-link" %>
+
+                <% if policy(copy).edit? %>
+                  <%= link_to "Editar",
+                    edit_book_copy_path(@book, copy),
+                    class: "action-link" %>
+                <% end %>
+
+                <% if policy(copy).destroy? %>
+                  <%= button_to "Excluir",
+                    book_copy_path(@book, copy),
+                    method: :delete,
+                    form: {
+                      class: "inline-form",
+                      data: { turbo_confirm: "Excluir exemplar?" }
+                    },
+                    class: "action-button" %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </figure>
+  <% else %>
+    <p>Nenhum exemplar cadastrado.</p>
+  <% end %>
+</article>
+
+<nav>
+  <%= link_to "Voltar ao livro", book_path(@book), class: "contrast" %>
+</nav>

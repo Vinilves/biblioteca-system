@@ -1,0 +1,31 @@
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 550px;
+}
+
+.auth-card h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.auth-card .field {
+  margin-bottom: 1rem;
+}
+
+.auth-card .remember {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.auth-card .actions {
+  margin-top: 1rem;
+}

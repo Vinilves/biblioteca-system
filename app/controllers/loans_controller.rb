@@ -10,7 +10,8 @@ class LoansController < ApplicationController
   end
 
   def new
-    @loan = Loan.new
+    @copy = Copy.find(params[:copy_id])
+    @loan = Loan.new(copy: @copy)
     authorize @loan
   end
 
@@ -19,15 +20,17 @@ class LoansController < ApplicationController
   end
 
   def create
-     @loan = Loan.new(loan_params.merge(user: current_user))
+    @loan = Loan.new(loan_params.merge(user: current_user))
     authorize @loan
 
     if @loan.save
       redirect_to @loan, notice: "Empréstimo realizado com sucesso"
     else
-      render :new
+      @copy = @loan.copy
+      render :new, status: :unprocessable_entity
     end
   end
+
 
   def update
     authorize @loan

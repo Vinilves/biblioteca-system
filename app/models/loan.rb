@@ -7,6 +7,7 @@ class Loan < ApplicationRecord
   DAILY_FINE = 2.0
 
   validates :due_date, presence: true
+  validates :copy, presence: true
   validate :copy_must_be_available
   before_validation :set_default_dates, on: :create
 
@@ -38,6 +39,7 @@ class Loan < ApplicationRecord
   private
 
   def copy_must_be_available
+    return unless copy
     errors.add(:copy, "não disponível") unless copy.disponivel?
   end
 
@@ -51,12 +53,10 @@ class Loan < ApplicationRecord
     throw :abort
   end
   end
-
   
   def set_default_dates
       self.loan_date ||= Date.current
       self.due_date  ||= Date.current + 7.days
       self.status    ||= :ativo
   end
-end
 end

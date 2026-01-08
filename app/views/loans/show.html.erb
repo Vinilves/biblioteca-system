@@ -1,4 +1,43 @@
-<div>
-  <h1 class="font-bold text-4xl">Loans#show</h1>
-  <p>Find me in app/views/loans/show.html.erb</p>
-</div>
+<article>
+  <header>
+    <h1>Detalhes do Empréstimo</h1>
+    <p>Informações completas do empréstimo</p>
+  </header>
+
+  <ul>
+    <li><strong>Livro:</strong> <%= @loan.copy.book.title %></li>
+    <li><strong>Exemplar:</strong> <%= @loan.copy.code %></li>
+    <li><strong>Usuário:</strong> <%= @loan.user.email %></li>
+
+    <li>
+      <strong>Status:</strong>
+      <mark class="secondary">
+        <%= @loan.status.humanize %>
+      </mark>
+    </li>
+
+    <li><strong>Data do Empréstimo:</strong> <%= @loan.loan_date.strftime("%d/%m/%Y") %></li>
+    <li><strong>Data de Devolução:</strong> <%= @loan.due_date.strftime("%d/%m/%Y") %></li>
+
+    <% if @loan.fine.positive? %>
+      <li>
+        <strong>Multa:</strong>
+        R$ <%= number_with_precision(@loan.fine, precision: 2) %>
+      </li>
+    <% end %>
+  </ul>
+
+  <footer class="form-actions">
+    <% if policy(@loan).return_copy? && (@loan.ativo? || @loan.atrasado?) %>
+      <%= button_to "Devolver Exemplar",
+        return_copy_loan_path(@loan),
+        method: :patch,
+        class: "btn btn-primary",
+        form: { data: { turbo_confirm: "Confirmar devolução?" } } %>
+    <% end %>
+
+    <%= link_to "Voltar",
+      loans_path,
+      class: "btn btn-danger" %>
+  </footer>
+</article>

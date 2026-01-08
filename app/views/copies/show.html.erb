@@ -1,4 +1,37 @@
-<div>
-  <h1 class="font-bold text-4xl">Copies#show</h1>
-  <p>Find me in app/views/copies/show.html.erb</p>
-</div>
+<article>
+  <header>
+    <h2>Exemplar #<%= @copy.id %></h2>
+    <p>
+      <strong>Livro:</strong> <%= @book.title %>
+    </p>
+  </header>
+
+  <section>
+    <p>
+      <strong>Status:</strong>
+      <% if @copy.disponivel? %>
+        <mark>Disponível</mark>
+      <% else %>
+        <mark class="secondary">Emprestado</mark>
+      <% end %>
+    </p>
+  </section>
+
+  <footer class="form-actions">
+  <%= link_to "Voltar",
+    book_copies_path(@book),
+    class: "btn" %>
+
+  <% if policy(@copy).edit? %>
+    <%= link_to "Editar",
+      edit_book_copy_path(@book, @copy),
+      class: "btn btn-primary" %>
+  <% end %>
+
+  <% if @copy.disponivel? && policy(Loan).create? %>
+    <%= link_to "Emprestar",
+      new_book_copy_loan_path(@book, @copy),
+      class: "btn btn-primary" %>
+  <% end %>
+</footer>
+</article>
