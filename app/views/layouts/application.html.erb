@@ -27,12 +27,12 @@
 
   <body>
 
-    <!-- Navbar -->
     <nav class="container-fluid">
       <ul>
         <li><strong>Biblioteca System</strong></li>
 
         <% if user_signed_in? %>
+          <li><%= link_to "Início", authenticated_root_path %></li>
           <li><%= link_to "Livros", books_path %></li>
           <li><%= link_to "Empréstimos", loans_path %></li>
 
@@ -56,18 +56,11 @@
       </ul>
     </nav>
 
-    <!-- Conteúdo principal -->
     <main class="container">
 
-      <% if notice %>
-        <article class="alert-success">
-          <%= notice %>
-        </article>
-      <% end %>
-
-      <% if alert %>
-        <article class="alert-danger">
-          <%= alert %>
+      <% flash.each do |type, message| %>
+        <article class="alert <%= flash_class(type) %>">
+          <%= message %>
         </article>
       <% end %>
 
