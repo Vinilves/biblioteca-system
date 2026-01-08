@@ -1,0 +1,30 @@
+<%= form_with model: [@book, copy] do |f| %>
+  <article>
+    <header>
+      <h2>
+        <%= copy.new_record? ? "Novo Exemplar" : "Editar Exemplar" %>
+      </h2>
+    </header>
+
+    <div class="grid">
+      <label>
+        Código do Exemplar
+        <%= f.text_field :code %>
+      </label>
+
+      <label>
+        Status
+        <%= f.select :status,
+          Copy.statuses.keys.map { |s| [s.humanize, s] } %>
+      </label>
+    </div>
+
+    <footer class="form-actions">
+  <%= f.submit copy.new_record? ? "Criar Exemplar" : "Salvar Alterações",
+    class: "btn btn-primary" %>
+
+  <%= link_to "Cancelar",
+    book_copies_path(@book),
+    class: "btn btn-danger" %>
+</footer>
+<% end %>

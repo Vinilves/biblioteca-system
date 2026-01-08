@@ -1,4 +1,23 @@
-<div>
-  <h1 class="font-bold text-4xl">Loans#new</h1>
-  <p>Find me in app/views/loans/new.html.erb</p>
-</div>
+<article>
+  <header>
+    <h2>Novo Empréstimo</h2>
+  </header>
+
+  <p>
+    <strong>Livro:</strong> <%= @copy.book.title %><br>
+    <strong>Exemplar:</strong> <%= @copy.code %>
+  </p>
+
+  <%= form_with model: [@copy.book, @copy, @loan] do |f| %>
+    <%= f.hidden_field :copy_id, value: @copy.id %>
+
+    <footer class="form-actions">
+      <%= f.submit "Confirmar Empréstimo",
+        class: "btn btn-primary" %>
+
+      <%= link_to "Cancelar",
+        book_copy_path(@copy.book, @copy),
+        class: "btn btn-danger" %>
+    </footer>
+  <% end %>
+</article>

@@ -1,4 +1,61 @@
-<div>
-  <h1 class="font-bold text-4xl">Loans#index</h1>
-  <p>Find me in app/views/loans/index.html.erb</p>
-</div>
+<h1>Empréstimos</h1>
+
+<article>
+  <header class="grid">
+    <div>
+      <p>Total: <%= @loans.count %></p>
+    </div>
+  </header>
+
+  <% if @loans.any? %>
+    <figure>
+      <table>
+        <thead>
+          <tr>
+            <th>Livro</th>
+            <th>Exemplar</th>
+            <th>Usuário</th>
+            <th>Status</th>
+            <th>Devolução</th>
+            <th>Multa</th>
+            <th class="text-right">Ações</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @loans.each do |loan| %>
+            <tr>
+              <td><%= loan.copy.book.title %></td>
+              <td><%= loan.copy.code %></td>
+              <td><%= loan.user.email %></td>
+
+              <td>
+                <mark class="secondary">
+                  <%= loan.status.humanize %>
+                </mark>
+              </td>
+
+              <td><%= loan.due_date.strftime("%d/%m/%Y") %></td>
+
+              <td>
+                <% if loan.fine.positive? %>
+                  R$ <%= number_with_precision(loan.fine, precision: 2) %>
+                <% else %>
+                  —
+                <% end %>
+              </td>
+
+              <td class="actions text-right">
+                <%= link_to "Ver",
+                  loan_path(loan),
+                  class: "btn btn-secondary" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </figure>
+  <% else %>
+    <p>Nenhum empréstimo encontrado.</p>
+  <% end %>
+</article>

@@ -1,0 +1,52 @@
+<%= form_with model: book do |f| %>
+  <article>
+    <header>
+      <h2><%= book.new_record? ? "Novo Livro" : "Editar Livro" %></h2>
+    </header>
+
+    <div class="grid">
+      <label>
+        Título
+        <%= f.text_field :title, required: true %>
+      </label>
+
+      <label>
+        Autor
+        <%= f.text_field :author, required: true %>
+      </label>
+    </div>
+
+    <div class="grid">
+      <label>
+        Categoria
+        <%= f.text_field :category %>
+      </label>
+
+      <label>
+        Editora
+        <%= f.text_field :publisher %>
+      </label>
+    </div>
+
+    <div class="grid">
+      <label>
+        Ano
+        <%= f.number_field :year %>
+      </label>
+
+      <label>
+        ISBN
+        <%= f.text_field :isbn %>
+      </label>
+    </div>
+
+    <footer class="form-actions">
+      <%= f.submit(
+        book.new_record? ? "Criar Livro" : "Salvar Alterações",
+        class: "btn btn-primary"
+      ) %>
+
+      <%= link_to "Cancelar", books_path, class: "btn btn-danger" %>
+    </footer>
+  </article>
+<% end %>

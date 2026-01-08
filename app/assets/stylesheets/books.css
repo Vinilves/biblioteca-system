@@ -1,0 +1,114 @@
+.actions-right {
+  text-align: right;
+}
+
+.actions-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: flex-start;
+  white-space: nowrap;
+}
+
+.inline-form,
+.actions-column form.inline-form {
+  all: unset;
+  display: contents;
+}
+
+.action-link,
+.action-button {
+  font-size: 0.85rem;
+  padding: 0.3rem 0.6rem;
+  width: fit-content;
+  text-decoration: none;
+}
+
+.action-link {
+  color: var(--primary);
+}
+
+.action-button {
+  color: #ef4444;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  height: 40px;
+  padding: 0 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  border: none;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #020617;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-danger {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background-color: #b91c1c;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  header.grid {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .actions-right {
+    text-align: left;
+  }
+
+  .table-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-actions .btn,
+  .form-actions input,
+  .form-actions a {
+    width: 100%;
+    text-align: center;
+  }
+}

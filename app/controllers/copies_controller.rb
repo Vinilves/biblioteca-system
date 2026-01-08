@@ -1,5 +1,5 @@
 class CopiesController < ApplicationController
-  before_action :set_book
+  before_action :set_book, only: %i[index new create]
   before_action :set_copy, only: %i[show edit update destroy]
 
   def index
@@ -57,8 +57,10 @@ class CopiesController < ApplicationController
   end
 
   def set_copy
-    @copy = @book.copies.find(params[:id])
+    @copy = Copy.find(params[:id])
+    @book = @copy.book
   end
+
 
   def copy_params
     params.require(:copy).permit(:code, :status)

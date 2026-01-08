@@ -19,6 +19,10 @@ class CopyPolicy < ApplicationPolicy
     user.admin?
   end
 
+  def return_copy?
+    create?
+  end
+
   class Scope < ApplicationPolicy::Scope
     def resolve
       scope.all

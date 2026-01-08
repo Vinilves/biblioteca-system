@@ -6,6 +6,7 @@ class BooksController < ApplicationController
   def show
     @book = Book.find(params[:id])
     authorize @book
+    @copies = @book.copies
   end
 
   def new
@@ -49,11 +50,11 @@ class BooksController < ApplicationController
   else
     redirect_to @book, alert: @book.errors.full_messages.to_sentence
   end
+end
   
   private
 
   def book_params
     params.require(:book).permit(:title, :author, :isbn, :category, :publisher, :year)
-  end
   end
 end

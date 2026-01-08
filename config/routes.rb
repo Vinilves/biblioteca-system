@@ -11,7 +11,13 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :loans, only: [:index, :show]
+  resources :copies, only: %i[edit update destroy]
+
+  resources :loans, only: [:index, :show, :destroy] do
+    member do
+      patch :return_copy
+    end
+  end
 
   authenticated :user do
     root to: "home#index", as: :authenticated_root

@@ -1,4 +1,96 @@
-<div>
-  <h1 class="font-bold text-4xl">Books#show</h1>
-  <p>Find me in app/views/books/show.html.erb</p>
-</div>
+<article>
+  <header class="grid">
+    <div>
+      <h2><%= @book.title %></h2>
+      <p><strong>Autor:</strong> <%= @book.author %></p>
+    </div>
+
+    <div class="actions-right">
+      <%= link_to "Voltar",
+        books_path,
+        class: "btn" %>
+    </div>
+  </header>
+
+  <section>
+    <ul>
+      <li><strong>Categoria:</strong> <%= @book.category.presence || "-" %></li>
+      <li><strong>Editora:</strong> <%= @book.publisher.presence || "-" %></li>
+      <li><strong>Ano:</strong> <%= @book.year.presence || "-" %></li>
+      <li><strong>ISBN:</strong> <%= @book.isbn.presence || "-" %></li>
+    </ul>
+  </section>
+
+  <footer class="form-actions">
+    <% if policy(@book).edit? %>
+      <%= link_to "Editar",
+        edit_book_path(@book),
+        class: "btn btn-primary" %>
+    <% end %>
+  </footer>
+</article>
+
+<hr>
+
+<article>
+  <header class="grid">
+    <h3>Exemplares</h3>
+
+    <% if policy(Copy).create? %>
+      <div class="actions-right">
+        <%= link_to "Novo Exemplar",
+          new_book_copy_path(@book),
+          class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </header>
+
+  <% if @copies.any? %>
+    <figure class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @copies.each do |copy| %>
+            <tr>
+              <td>#<%= copy.id %></td>
+
+              <td>
+                <% if copy.disponivel? %>
+                  <mark>Disponível</mark>
+                <% else %>
+                  <mark class="secondary">Emprestado</mark>
+                <% end %>
+              </td>
+
+              <td class="table-actions">
+                <% if copy.disponivel? && policy(Loan).create? %>
+                  <%= link_to "Emprestar",
+                    new_book_copy_loan_path(@book, copy),
+                    class: "action-link" %>
+                <% end %>
+
+                <% if policy(copy).destroy? %>
+                  <%= button_to "Excluir",
+                    book_copy_path(@book, copy),
+                    method: :delete,
+                    form_class: "inline-form",
+                    form: { data: { turbo_confirm: "Excluir exemplar?" } },
+                    class: "action-button" %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </figure>
+  <% else %>
+    <p>Nenhum exemplar cadastrado para este livro.</p>
+  <% end %>
+</article>

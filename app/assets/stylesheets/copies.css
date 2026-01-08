@@ -1,0 +1,74 @@
+.text-right {
+  text-align: right;
+}
+
+.actions {
+  white-space: nowrap;
+}
+
+.actions a,
+.actions form {
+  display: inline-block;
+  margin-right: 0.25rem;
+}
+
+mark {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.85rem;
+}
+
+mark.secondary {
+  background-color: var(--secondary);
+  color: var(--secondary-inverse);
+}
+
+table td,
+table th {
+  vertical-align: middle;
+}
+
+table td.actions {
+  min-width: 180px;
+}
+
+article {
+  margin-bottom: 1.5rem;
+}
+
+article header h2,
+article header h1 {
+  margin-bottom: 0.25rem;
+}
+
+article header p {
+  margin-bottom: 0;
+  color: var(--muted-color);
+}
+
+.btn,
+.btn:visited,
+input.btn,
+button.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 140px;
+  height: 40px;
+
+  padding: 0 1rem;
+  border-radius: 6px;
+
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  border: none;
+  box-sizing: border-box;
+}
+
+
