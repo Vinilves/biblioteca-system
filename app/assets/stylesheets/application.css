@@ -16,36 +16,24 @@ body {
   color: var(--color);
 }
 
-.navbar {
-  width: 100%;
+nav.container-fluid {
   background-color: var(--navbar-background);
   border-bottom: 1px solid var(--muted-border-color);
 }
 
-.navbar .container {
+nav.container-fluid ul {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-}
-
-.navbar .brand {
-  font-weight: 600;
-  font-size: 1.1rem;
-  color: var(--color);
-}
-
-.navbar nav ul {
-  display: flex;
   gap: 1rem;
   margin: 0;
   padding: 0;
 }
 
-.navbar nav ul li {
+nav.container-fluid ul li {
   list-style: none;
 }
 
-.navbar nav ul li a {
+nav.container-fluid a {
   color: #cbd5f5;
   text-decoration: none;
   padding: 0.4rem 0.6rem;
@@ -53,23 +41,8 @@ body {
   transition: background-color 0.2s;
 }
 
-.navbar nav ul li a:hover {
+nav.container-fluid a:hover {
   background-color: #1e293b;
-}
-
-.navbar .actions {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.navbar .actions span {
-  color: var(--muted-color);
-  font-size: 0.9rem;
-}
-
-.main-content {
-  padding: 2rem;
 }
 
 .logout-form {
@@ -92,29 +65,48 @@ body {
   color: #ffffff;
 }
 
-.alert-success {
-  background-color: var(--primary);
-  color: var(--primary-inverse);
-  padding: 1rem;
-  border-radius: var(--border-radius);
-  margin-bottom: 1rem;
+article.alert {
+  all: unset;
+
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 10000;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0.5rem 0.75rem;
+  max-width: 280px;
+
+  border-radius: 6px;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  font-weight: 500;
+
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
 }
 
-.alert-danger {
-  background-color: var(--del-color);
-  color: var(--del-color-inverse);
-  padding: 1rem;
-  border-radius: var(--border-radius);
-  margin-bottom: 1rem;
+article.alert-success {
+  background-color: #052e16;
+  color: #dcfce7;
+  border-left: 3px solid #22c55e;
 }
 
+article.alert-danger {
+  background-color: #450a0a;
+  color: #fee2e2;
+  border-left: 3px solid #ef4444;
+}
+
+article.alert-info {
+  background-color: #0c1a2b;
+  color: #dbeafe;
+  border-left: 3px solid #3b82f6;
+}
 
 @media (max-width: 768px) {
-  .navbar nav ul {
-    display: none;
-  }
-
-  .main-content {
-    padding: 1rem;
+  nav.container-fluid ul {
+    flex-wrap: wrap;
   }
 }
