@@ -1,4 +1,50 @@
-<div>
-  <h1 class="font-bold text-4xl">Admin::Users#index</h1>
-  <p>Find me in app/views/admin/users/index.html.erb</p>
-</div>
+<h1>Usuários</h1>
+
+<article>
+  <figure class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Email</th>
+          <th>Função</th>
+          <th class="actions">Ações</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% @users.each do |user| %>
+          <tr>
+            <td data-label="Email">
+              <%= user.email %>
+            </td>
+
+            <td data-label="Função">
+              <%= form_with model: [:admin, user],
+                    method: :patch,
+                    local: true,
+                    class: "inline-form" do |f| %>
+
+                <%= f.select :role,
+                  User.roles.keys.map { |r| [r.humanize, r] },
+                  {},
+                  disabled: (user == current_user) %>
+            </td>
+
+            <td data-label="Ações" class="actions">
+              <% unless user == current_user %>
+                <%= f.submit "Atualizar", class: "btn btn-primary" %>
+              <% else %>
+                <small>Você</small>
+              <% end %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </figure>
+
+  <% if @users.empty? %>
+    <p>Nenhum usuário encontrado.</p>
+  <% end %>
+</article>
