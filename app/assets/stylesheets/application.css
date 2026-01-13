@@ -106,7 +106,63 @@ article.alert-info {
 }
 
 @media (max-width: 768px) {
+
+  nav.container-fluid {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    border-top: 1px solid var(--muted-border-color);
+    border-bottom: none;
+
+    z-index: 9999;
+  }
+
+  nav.container-fluid > ul:first-child li:first-child {
+    display: none;
+  }
+
+  nav.container-fluid {
+    display: flex;
+    justify-content: center;
+  }
+
   nav.container-fluid ul {
-    flex-wrap: wrap;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+
+    gap: 0;
+    padding: 0.5rem 0;
+    margin: 0;
+  }
+
+  nav.container-fluid ul li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  nav.container-fluid a,
+  .logout-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0.4rem;
+    font-size: 0.75rem;
+    line-height: 1;
+    text-align: center;
+
+    background: none;
+    border: none;
+    color: #cbd5f5;
+  }
+
+  body {
+    padding-bottom: 3.5rem;
   }
 }

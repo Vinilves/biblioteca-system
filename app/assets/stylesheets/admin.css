@@ -93,4 +93,20 @@ table th {
   .btn {
     width: 100%;
   }
+
+  td[data-label="Função"] {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+  
+  td[data-label="Função"]::before {
+    margin-bottom: 0.2rem;
+  }
+
+  td[data-label="Função"] select {
+    width: 100%;
+    min-width: 100%;
+    height: 50px;
+  }
 }
