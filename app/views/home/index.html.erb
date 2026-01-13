@@ -1,2 +1,90 @@
-<h1>Bem-vindo ao sistema da biblioteca</h1>
-<p>Você está logado como <%= current_user.email %></p>
+<section class="dashboard">
+  <header>
+    <h1>Dashboard</h1>
+    <p>Visão geral do sistema</p>
+  </header>
+
+<section class="grid">
+
+  <article>
+    <strong>Livros</strong>
+    <h2><%= @total_books %></h2>
+  </article>
+
+  <article>
+    <strong>Exemplares</strong>
+    <h2><%= @total_copies %></h2>
+  </article>
+
+  <article>
+    <strong>Empréstimos Ativos</strong>
+    <h2><%= @active_loans %></h2>
+  </article>
+
+  <article>
+    <strong>Empréstimos Atrasados</strong>
+    <h2><%= @late_loans %></h2>
+  </article>
+
+  <% if current_user.admin? %>
+    <article>
+      <strong>Usuários</strong>
+      <h2><%= @users_count %></h2>
+    </article>
+  <% end %>
+
+</section>
+
+<section>
+  <h2>Empréstimos Atrasados</h2>
+
+  <% if @late_loans_list.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Livro</th>
+          <th>Usuário</th>
+          <th>Vencimento</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @late_loans_list.each do |loan| %>
+          <tr>
+            <td><%= loan.copy.book.title %></td>
+            <td><%= loan.user.email %></td>
+            <td><%= loan.due_date.strftime("%d/%m/%Y") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>Nenhum empréstimo atrasado.</p>
+  <% end %>
+</section>
+
+<section>
+  <h2>Últimos Empréstimos</h2>
+
+  <% if @recent_loans.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Livro</th>
+          <th>Usuário</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @recent_loans.each do |loan| %>
+          <tr>
+            <td><%= loan.copy.book.title %></td>
+            <td><%= loan.user.email %></td>
+            <td><%= loan.status.humanize %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>Nenhum empréstimo registrado.</p>
+  <% end %>
+</section>
