@@ -1,4 +1,5 @@
 # Biblioteca System
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 Sistema Web completo de gestão de bibliotecas desenvolvido em Ruby on Rails com autenticação e controle de acesso.
 
@@ -50,7 +51,7 @@ User.create!(email: 'admin@biblioteca.com', password: 'senha123', admin: true)
 - **Pico.css (Estilização)**
 
 ## Licença
-Este projeto está licenciado sob os termos da licença MIT. Consulte o arquivo .[LICENSE](.LICENSE) para mais informações.
+Este projeto está licenciado sob os termos da licença MIT. Consulte o arquivo [LICENSE](LICENSE) para mais informações.
 
 
 
